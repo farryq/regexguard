@@ -41,7 +41,7 @@ export function renderSarif(report: RegexReport): string {
           tool: {
             driver: {
               name: "regexguard",
-              version: "0.2.0",
+              version: "0.3.0",
               informationUri: "https://github.com/farryq/regexguard",
             },
           },

@@ -34,3 +34,20 @@ npx @farryq/regexguard . --baseline .regexguard-baseline.json --fail-on high --m
 ```
 
 Supports optional `.regexguardrc.json` config (`ignoreRules`, `failOn`, `baseline`).
+
+## Inline Suppression & GitHub Action (v0.3.0)
+
+Silence vetted exceptions right at the line of code:
+```text
+// regexguard-disable-next-line RULE_ID
+# regexguard-disable-line
+```
+
+Write reports cleanly to disk with `--output report.sarif`, or use directly in GitHub Actions:
+```yaml
+- uses: farryq/regexguard@v0.3.0
+  with:
+    path: .
+    fail-on: high
+    sarif-file: regexguard.sarif
+```
