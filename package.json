@@ -1,0 +1,44 @@
+{
+  "name": "@farryq/regexguard",
+  "version": "0.1.0",
+  "description": "Zero-dependency local ReDoS (catastrophic backtracking) & regex security auditor for JS/TS/Python/Go/Ruby/Java/Rust — catches nested quantifiers, overlapping alternations & dynamic RegExp injection in CI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "farryq",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/farryq/regexguard.git"
+  },
+  "homepage": "https://github.com/farryq/regexguard#readme",
+  "bugs": {
+    "url": "https://github.com/farryq/regexguard/issues"
+  },
+  "keywords": [
+    "redos",
+    "regex",
+    "security",
+    "static-analysis",
+    "devsecops",
+    "sarif",
+    "linter",
+    "cli"
+  ],
+  "bin": {
+    "regexguard": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18.0.0" },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.4"
+  }
+}
