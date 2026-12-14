@@ -22,3 +22,15 @@ npx @farryq/regexguard --pattern "(a+)+$"
 
 ## License
 MIT
+
+## CI Baseline Diffing & PR Markdown (v0.2.0)
+
+```bash
+# Snapshot existing findings once
+npx @farryq/regexguard . --save-baseline .regexguard-baseline.json
+
+# Fail PRs only on newly introduced issues + emit Markdown summary
+npx @farryq/regexguard . --baseline .regexguard-baseline.json --fail-on high --markdown
+```
+
+Supports optional `.regexguardrc.json` config (`ignoreRules`, `failOn`, `baseline`).
