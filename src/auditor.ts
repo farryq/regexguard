@@ -104,7 +104,35 @@ export function auditRegexPattern(pattern: string, file = "app.ts", line = 1): R
     });
   }
 
+  if (/\\[1-9][+*]/.test(pattern)) {
+    findings.push({
+      file,
+      line,
+      rule: "RGX009-QUANTIFIED-BACKREFERENCE",
+      severity: "high",
+      pattern,
+      message: `Quantified backreference in /${pattern}/ can trigger super-linear/NP-complete backtracking.`,
+      fix: "Avoid quantifiers on backreferences; validate repeated tokens in linear application code.",
+    });
+  }
+
   return findings;
+}
+
+export interface RedosRiskScore {
+  pattern: string;
+  score: number;
+  risk: "safe" | "moderate" | "high" | "critical";
+  findings: RegexFinding[];
+}
+
+export function scoreRedosRisk(pattern: string): RedosRiskScore {
+  const findings = auditRegexPattern(pattern);
+  const weights: Record<Severity, number> = { critical: 60, high: 35, medium: 15, low: 5 };
+  const rawScore = findings.reduce((sum, f) => sum + weights[f.severity], 0);
+  const score = Math.min(100, rawScore);
+  const risk: RedosRiskScore["risk"] = score >= 60 ? "critical" : score >= 35 ? "high" : score >= 15 ? "moderate" : "safe";
+  return { pattern, score, risk, findings };
 }
 
 export function lintSourceCode(content: string, fileLabel = "app.ts"): { count: number; findings: RegexFinding[] } {
