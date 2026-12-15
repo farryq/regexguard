@@ -51,3 +51,10 @@ Write reports cleanly to disk with `--output report.sarif`, or use directly in G
     fail-on: high
     sarif-file: regexguard.sarif
 ```
+
+
+## Interactive Browser Companion (100% Offline)
+
+Want to test, highlight, and debug regex patterns visually in your browser with zero uploads?
+- Try **[RegexSnap — 100% Offline Regex Tester](https://regex.qufengyu.com)**
+- Full-stack repo audit: `npx @farryq/repoguard .`
