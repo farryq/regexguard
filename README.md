@@ -1,5 +1,9 @@
 # regexguard
 
+[![npm version](https://img.shields.io/npm/v/@farryq/regexguard.svg)](https://www.npmjs.com/package/@farryq/regexguard)
+[![CI](https://github.com/farryq/regexguard/actions/workflows/ci.yml/badge.svg)](https://github.com/farryq/regexguard/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Zero-dependency local **ReDoS (Catastrophic Backtracking) & Regex Security Auditor** for JS/TS, Python, Go, Ruby, Java, and Rust — catches nested quantifiers, overlapping alternations, adjacent wildcards, dynamic `new RegExp(userInput)` injection, and unanchored validation regexes in CI.
 
 ## Quick Start
